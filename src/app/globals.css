@@ -1416,7 +1416,7 @@ textarea {
     display: flex;
     justify-content: center;
     align-items: center;
-    font: 400 29vw/.8 var(--serif);
+    font: 400 28vw/1.1 var(--serif);
     letter-spacing: .025em;
     color: var(--gold);
     margin: 80px 0 28px;
@@ -2483,7 +2483,7 @@ textarea {
 
     .footer-word {
         margin-top: 60px;
-        font-size: 29vw
+        font-size:28vw
     }
 
     .footer-bottom {
