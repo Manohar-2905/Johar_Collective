@@ -26,10 +26,8 @@ export function MotionStudio() {
         lenis=new Lenis({lerp:.1,wheelMultiplier:.8,syncTouch:false,anchors:{offset:-90},prevent:node=>!!node.closest("dialog, [data-lenis-prevent], .mobile-dock")});
         lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);
       }
-      let seen=false;try{seen=sessionStorage.getItem("johar-intro")==="seen";}catch{}
       let intro:gsap.core.Timeline|undefined;
       const finishIntro=()=>{
-        try{sessionStorage.setItem("johar-intro","seen");}catch{}
         const hadFocus=!!curtain?.contains(document.activeElement);
         gsap.set(curtain,{display:"none"});
         if(hadFocus)document.querySelector<HTMLElement>(".skip-link")?.focus({preventScroll:true});
@@ -39,14 +37,14 @@ export function MotionStudio() {
       const introEscape=(event:KeyboardEvent)=>{if(event.key==="Escape")skip();};
       document.addEventListener("focusin",introFocus);document.addEventListener("keydown",introEscape);
       window.addEventListener("johar:skip-intro",skip);
-      const safety=window.setTimeout(skip,3600);
-      if(!seen&&scrollY<50&&curtain){
+      const safety=window.setTimeout(skip,6000);
+      if(curtain){
         gsap.set(curtain,{display:"flex",yPercent:0});
         intro=gsap.timeline({onComplete:()=>{finishIntro();}});
-        intro.fromTo(".intro-card",{scale:.5,y:40,rotation:0},{scale:1,y:0,rotation:i=>(i-1)*8,stagger:-.06,duration:0.845,ease:"sonder"})
-          .to(".intro-card",{x:i=>(i-1)*innerWidth*.5,y:innerHeight*.7,rotation:i=>(i-1)*32,duration:0.845,ease:"exit"},.715)
-          .to(curtain,{yPercent:100,duration:1.3,ease:"sonder"},1.105)
-          .from(".hero-center",{scale:1.08,yPercent:-10,duration:1.3,ease:"sonder"},1.105);
+        intro.fromTo(".intro-card",{scale:.5,y:40,rotation:0},{scale:1,y:0,rotation:i=>(i-1)*8,stagger:-.1,duration:1.4,ease:"sonder"})
+          .to(".intro-card",{x:i=>(i-1)*innerWidth*.5,y:innerHeight*.7,rotation:i=>(i-1)*32,duration:1.4,ease:"exit"},1.25)
+          .to(curtain,{yPercent:100,duration:2.2,ease:"sonder"},2.0)
+          .from(".hero-center",{scale:1.08,yPercent:-10,duration:2.2,ease:"sonder"},2.0);
       }else{gsap.set(curtain,{display:"none"});}
       gsap.utils.toArray<HTMLElement>("[data-reveal], .section-heading, .editorial-heading>p, .ethos-photo, .reel-card, .contact-grid").forEach(el=>gsap.from(el,{y:desktop?45:24,opacity:0,duration:1.3,ease:"sonder",scrollTrigger:{trigger:el,start:"top 92%",once:true}}));
       if(desktop){

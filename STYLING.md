@@ -54,3 +54,6 @@ Supersedes black-screen transition: J descends .7s, then progressively expands h
 ## Larger content scale and eight distinct hover designs
 Navbar hover designs: wave, arch, zigzag, double-stroke, loop, swoosh, scallop and cross-stroke. Each entry selects a new design; data-line-design exposes its identity for browser verification. Only hovered/focus-visible items show the line.
 Shared copy size22px desktop /20px tablet-mobile; support17/16px; small16/14px; navigation20px desktop /17px narrow desktop. Form inputs20px, main buttons20/18px. Card minimum heights increased for larger descriptions. Existing viewport-fitted giant wordmarks remain sized to avoid cropping.
+
+
+Footer wordmark: use 1.1 line-height and 0.06em vertical / 0.08em horizontal padding inside each letter reveal mask. Matching negative horizontal margins preserve tracking while allowing the serif J hook and descender to remain visible. Keep the masked staggered entrance.

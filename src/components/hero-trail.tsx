@@ -6,10 +6,10 @@ import { CustomEase } from "gsap/CustomEase";
 gsap.registerPlugin(CustomEase);
 
 // Independent of the page scroll timeline and the device's primary pointer type.
-export function HeroTrail(){
+export function HeroTrail({ eager = true }: { eager?: boolean } = {}){
  const layer=useRef<HTMLDivElement>(null);
  useEffect(()=>{
-  const root=layer.current,hero=root?.closest<HTMLElement>(".studio-hero");
+  const root=layer.current,hero=root?.closest<HTMLElement>(".studio-hero, .contact-invitation");
   if(!root||!hero)return;
   const cards=Array.from(root.querySelectorAll<HTMLElement>(".trail-pattern"));
   CustomEase.create("trail-bloom","M0,0 C0.625,0.05 0,1 1,1");
@@ -58,5 +58,5 @@ export function HeroTrail(){
   reduce.addEventListener("change",clear);
   return()=>{clearTimeout(timer);hero.removeEventListener("pointerenter",pointer);hero.removeEventListener("pointermove",pointer);hero.removeEventListener("pointerleave",leave);reduce.removeEventListener("change",clear);clear();cards.forEach(card=>card.removeAttribute("style"));};
  },[]);
- return <div ref={layer} className="hero-trail reference-art-trail" aria-hidden="true">{[1,2,3,4,5,6].map(n=><div className="trail-pattern" key={n}><Image src={`/images/hover-art/art-${n}.avif`} alt="" width={200} height={278} sizes="200px" priority draggable={false}/></div>)}</div>;
+ return <div ref={layer} className="hero-trail reference-art-trail" aria-hidden="true">{[1,2,3,4,5,6].map(n=><div className="trail-pattern" key={n}><Image src={`/images/hover-art/art-${n}.avif`} alt="" width={200} height={278} sizes="200px" priority={eager} draggable={false}/></div>)}</div>;
 }

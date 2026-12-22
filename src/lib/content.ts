@@ -1,3 +1,12 @@
+export const contactInfo = {
+  email: "joharcollective@gmail.com",
+  instagramHandle: "joharcollective",
+  instagramUrl: "https://instagram.com/joharcollective",
+  phoneDisplay: "62090 35996",
+  phoneHref: "tel:+916209035996",
+  whatsappUrl: "https://wa.me/916209035996?text=Hi%20Johar%20Collective%2C%20I%27d%20like%20to%20connect%20regarding%20a%20collaboration.",
+} as const;
+
 export const creators = [
   { name: "Lifestyle & culture", category: "Stories with a local soul", image: "/images/creator-1.jpg", description: "A space for your first exclusive creator. Add their name, approved portrait, specialties and social profile here." },
   { name: "Food & discovery", category: "The places worth talking about", image: "/images/creator-2.jpg", description: "A space for your second exclusive creator. Showcase their local discoveries, food content and brand collaborations here." },

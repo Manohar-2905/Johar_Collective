@@ -2,7 +2,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight, X, Menu, Download, Check } from "lucide-react";
-import { creators } from "@/lib/content";
+import { contactInfo, creators } from "@/lib/content";
 
 export function Navigation() {
  const [open, setOpen] = useState(false);
@@ -19,7 +19,7 @@ export function CreatorGallery() {
 
 export function BriefBuilder() {
  const [status,setStatus] = useState("");
- const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+ const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || contactInfo.email;
  function submit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
