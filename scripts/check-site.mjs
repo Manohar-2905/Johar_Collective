@@ -1,0 +1,30 @@
+import { chromium } from '@playwright/test';
+import { mkdirSync, writeFileSync } from 'node:fs';
+const browser = await chromium.launch({channel:'chrome',headless:true});
+const page = await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://localhost:3000',{waitUntil:'networkidle'});
+await page.evaluate(async()=>{await document.fonts.ready; await Promise.all(document.getAnimations().map(a=>a.finished));});
+for(const image of await page.locator('img:visible').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(i=>i.decode());}
+await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+await page.screenshot({path:'artifacts/desktop.png',fullPage:true,animations:'disabled'});
+await page.screenshot({path:'artifacts/desktop-hero.png',animations:'disabled'});
+await page.getByRole('button',{name:'View Lifestyle & culture creator slot'}).click();
+await page.locator('dialog[open]').waitFor();
+await page.keyboard.press('Escape');
+if(await page.locator('dialog[open]').count()) throw new Error('Dialog did not close');
+await page.getByLabel('Your name').fill('Test Partner');
+await page.getByLabel('Brand / company').fill('Test Brand');
+await page.getByLabel('Email address').fill('test@example.com');
+await page.getByLabel('I'+String.fromCharCode(8217)+'m interested in').selectOption({label:'Influencer marketing'});
+await page.getByLabel('A little about your idea').fill('A store launch campaign in Ranchi.');
+const download=page.waitForEvent('download');
+await page.getByRole('button',{name:'Download my brief'}).click();
+const brief=await download;await brief.saveAs('artifacts/'+brief.suggestedFilename());
+const widths=[360,390,768,1440];const checks=[];
+for(const width of widths){await page.setViewportSize({width,height:900});await page.goto('http://localhost:3000',{waitUntil:'networkidle'});checks.push({width,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)});if(width===390){for(const image of await page.locator('img:visible').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(i=>i.decode());}await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'artifacts/mobile.png',fullPage:true,animations:'disabled'});await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('#navigation').getByRole('link',{name:'Our creators'}).click();if(await page.getByRole('button',{name:'Open navigation'}).getAttribute('aria-expanded')!=='false')throw new Error('Menu stayed open');}}
+await page.emulateMedia({reducedMotion:'reduce'});
+const motion=await page.locator('.hero-copy').evaluate(e=>getComputedStyle(e).animationName);
+const images=await page.locator('img').evaluateAll(imgs=>imgs.map(i=>({alt:i.alt,loading:i.loading,complete:i.complete,width:i.naturalWidth})));
+const result={checks,errors,motion,images,download:brief.suggestedFilename()};writeFileSync('artifacts/checks.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+await browser.close();if(checks.some(c=>c.overflow)||errors.length||motion!=='none')process.exitCode=1;

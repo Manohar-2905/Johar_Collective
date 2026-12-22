@@ -1,0 +1,44 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { DrawnNavLink } from "./drawn-nav-link";
+import { usePathname } from "next/navigation";
+import { JharkhandMotif } from "./jharkhand-pattern";
+import { ArrowUpRight, Plus, X, Camera, Sparkles, Users, Mic, Leaf } from "lucide-react";
+const links = [["Home", "/"], ["Gallery", "/gallery"], ["Our story", "/our-story"], ["Creators", "/creators"], ["Services", "/services"], ["Contact", "/contact"]];
+
+export function StudioNavigation() {
+  const pathname=usePathname();
+  const current=(href:string)=>pathname===href || (href!=="/" && pathname.startsWith(href+"/"));
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    function key(event: KeyboardEvent) { if(event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); } }
+    document.addEventListener("keydown",key); return () => document.removeEventListener("keydown",key);
+  },[open]);
+  return <><header className="studio-header"><nav aria-label="Main navigation">{links.slice(0,3).map(([label,href])=><DrawnNavLink href={href} label={label} current={current(href)} key={href}/>)}</nav><a data-route-transition className="studio-logo" href="/" aria-label="Johar Collective home">JOHAR<span>COLLECTIVE</span></a><nav aria-label="More navigation">{links.slice(3).map(([label,href])=><DrawnNavLink href={href} label={label} current={current(href)} key={href}/>)}</nav></header>
+  <div className={`mobile-dock ${open ? "is-open" : ""}`}><div className="dock-top"><a data-route-transition href="/contact" onClick={()=>setOpen(false)}>Let's collaborate <ArrowUpRight size={16}/></a><button ref={toggle} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation" : "Open navigation"} onClick={()=>setOpen(!open)}>{open ? <X size={20}/> : <Plus size={20}/>}</button></div>{open && <nav id="mobile-navigation" aria-label="Mobile navigation">{links.map(([label,href],index)=><a style={{animationDelay:`${index*35}ms`}} data-route-transition href={href} key={href} aria-current={current(href)?"page":undefined} onClick={()=>setOpen(false)}><span>{label}</span><ArrowUpRight size={18}/></a>)}</nav>}</div>
+  <a data-route-transition href="/contact" className="floating-cta" hidden={pathname==="/contact"}><span/>Start a conversation<span/></a></>;
+}
+
+const principles = [
+ { title:"Local roots", detail:"A network of 300+ creators, connected by a shared understanding of Jharkhand.", icon:Leaf },
+ { title:"Your story", detail:"Creator-led reels and brand promotions shaped around what makes your business worth knowing.", icon:Camera },
+ { title:"Real people", detail:"Three exclusive creators, with individual voices and their own ways of seeing the world.", icon:Users },
+ { title:"Shared moments", detail:"Events and brand experiences that bring people together, in the room and on the feed.", icon:Sparkles },
+ { title:"A wider voice", detail:"Press coordination and publication outreach to give your brand story another place to live.", icon:Mic },
+];
+export function CollectiveDeck() {
+ const [flipped,setFlipped]=useState<number[]>([]);
+ return <section className="deck-section" aria-labelledby="deck-title"><div className="section-caption">A few things we believe in</div><h2 id="deck-title">Different voices.<br/><em>One collective.</em></h2><p className="deck-instruction">Turn a card. Get to know us.</p><div className="collective-deck">{principles.map((item,index)=>{const Icon=item.icon;const active=flipped.includes(index);return <button className="deck-card" key={item.title} aria-pressed={active} aria-describedby={active ? `principle-${index}` : undefined} aria-label={`${active ? "Hide" : "Read"} ${item.title}`} onClick={()=>setFlipped(active?flipped.filter(i=>i!==index):[...flipped,index])}><span className={`deck-turn ${active?"is-flipped":""}`}><span className="deck-face" aria-hidden={active}><span className="deck-index">{["I","II","III","IV","V"][index]}</span><Icon className="deck-symbol" strokeWidth={.7}/><span className="deck-title">{item.title}</span><span className="deck-brand">Johar Collective</span></span><span className="deck-reverse" aria-hidden={!active}><Icon size={30} strokeWidth={1}/><span className="deck-title">{item.title}</span><span className="deck-description" id={`principle-${index}`}>{item.detail}</span><span className="deck-hint">Turn back</span></span></span></button>})}</div></section>;
+}
+
+export function IndiaClock() {
+ const [time,setTime]=useState<string | null>(null);
+ useEffect(()=>{const update=()=>setTime(new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Kolkata"}).format(new Date()));update();const timer=setInterval(update,30000);return()=>clearInterval(timer);},[]);
+ return <span className="india-clock">Jharkhand, India <span aria-hidden="true">/</span> {time ?? "IST"}{time ? " IST" : ""}</span>;
+}
+
+export function IntroCurtain() {
+ return <div className="intro-curtain"><div className="intro-card-stack" aria-hidden="true">{[1,2,3].map(n=><div className="intro-card" key={n}><JharkhandMotif kind={(["flower","leaves","harvest"] as const)[n-1]}/></div>)}</div><div className="intro-word" aria-hidden="true">JOHAR</div><button onClick={()=>window.dispatchEvent(new Event("johar:skip-intro"))}>Skip intro</button></div>;
+}

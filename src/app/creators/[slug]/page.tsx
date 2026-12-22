@@ -1,0 +1,8 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { PageShell, creatorSlugs, ContactInvitation } from "@/components/editorial";
+import { creators } from "@/lib/content";
+import { ReelShowcase } from "@/components/showcase";
+export function generateStaticParams(){return creatorSlugs.map(slug=>({slug}));}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const c=creators[creatorSlugs.indexOf(slug)];return {title:`${c?.name ?? "Creator"} | Johar Collective`};}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const i=creatorSlugs.indexOf(slug);if(i<0)notFound();const c=creators[i];return <PageShell><header className="profile-hero wrap"><h1>{c.name.split(" & ")[0]}<em>&amp; {c.name.split(" & ")[1]}</em></h1><div className="profile-photo"><Image src={c.image} alt={`Sample portrait for ${c.name}`} fill sizes="(max-width:640px) 90vw, 45vw" priority/></div><p>Exclusive creator slot / Sample portrait</p></header><section className="profile-about wrap section"><h2>A voice<br/><em>of their own.</em></h2><div><h3>{c.category}</h3><p>One of three spaces for Johar Collective's exclusive creators. Approved names, biographies, social links and campaign work will appear here once supplied.</p><a className="button gold-button" href="/contact">Discuss a collaboration</a></div></section><ReelShowcase/><section className="next-profile wrap section"><p>Next creator category</p><a href={`/creators/${creatorSlugs[(i+1)%3]}`}>{creators[(i+1)%3].name}</a></section><ContactInvitation/></PageShell>}

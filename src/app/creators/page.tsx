@@ -1,0 +1,5 @@
+import Image from "next/image";
+import { PageShell, ContactInvitation, creatorSlugs } from "@/components/editorial";
+import { creators } from "@/lib/content";
+export const metadata={title:"Creators | Johar Collective"};
+export default function Page(){return <PageShell><header className="page-masthead"><h1>The voices<em>behind the stories.</em></h1><p>Three exclusive creators. A wider network of 300+.</p></header><section className="creator-directory wrap">{creators.map((c,i)=><a className="directory-card" href={`/creators/${creatorSlugs[i]}`} key={c.name}><p>Exclusive creator slot</p><h2>{c.name.split(" & ")[0]}<em>{c.name.split(" & ")[1]}</em></h2><div className="directory-photo"><Image src={c.image} alt={`Sample ${c.name} portrait`} fill sizes="(max-width:640px) 90vw, 45vw"/></div><div className="directory-caption"><span>{c.category}</span><span>Explore profile</span></div><small>Sample portrait. Approved creator details coming soon.</small></a>)}</section><ContactInvitation/></PageShell>}

@@ -1,0 +1,47 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { mkdirSync, writeFileSync } from 'node:fs';
+mkdirSync('artifacts/refresh',{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://localhost:3000',{waitUntil:'networkidle'});
+await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));});
+await page.mouse.move(1080,340);await page.waitForTimeout(150);
+assert.equal(await page.locator('.studio-cursor').getAttribute('data-visible'),'true');
+const pointer=await page.locator('.hero-art').evaluate(e=>getComputedStyle(e).getPropertyValue('--pointer-x'));
+assert.notEqual(pointer,'0px');
+await page.screenshot({path:'artifacts/refresh/hero.png',animations:'disabled'});
+await page.locator('#reels').scrollIntoViewIfNeeded();
+assert.equal(await page.locator('.reel-play:disabled').count(),3);
+assert.equal(await page.locator('video').count(),0);
+await page.waitForTimeout(750);
+await page.locator('#reels').screenshot({path:'artifacts/refresh/reels.png',animations:'disabled'});
+await page.getByRole('button',{name:'Behind the scenes',exact:true}).click();
+assert.equal(await page.locator('.moment-card').count(),1);
+await page.locator('.moment-card').click();await page.locator('.gallery-dialog[open]').waitFor();
+await page.keyboard.press('Escape');assert.equal(await page.locator('.gallery-dialog[open]').count(),0);
+await page.getByRole('button',{name:'All moments',exact:true}).click();
+await page.locator('.moment-card').first().click();
+const first=await page.locator('#moment-title').textContent();
+await page.getByRole('button',{name:'Next photo',exact:true}).click();
+assert.notEqual(await page.locator('#moment-title').textContent(),first);
+await page.keyboard.press('ArrowLeft');assert.equal(await page.locator('#moment-title').textContent(),first);
+await page.keyboard.press('Escape');
+await page.locator('#moments').screenshot({path:'artifacts/refresh/moments.png',animations:'disabled'});
+const checks=[];
+for(const width of [360,390,768,1024,1440]){
+ await page.setViewportSize({width,height:900});await page.goto('http://localhost:3000',{waitUntil:'networkidle'});
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ checks.push({width,overflow});assert.equal(overflow,false,`Overflow at ${width}`);
+ if(width===390){await page.screenshot({path:'artifacts/refresh/mobile-hero.png',animations:'disabled'});await page.locator('#reels').scrollIntoViewIfNeeded();await page.locator('.reel-screen img').first().evaluate(i=>i.decode());await page.waitForTimeout(800);await page.locator('#reels').screenshot({path:'artifacts/refresh/mobile-reels.png',animations:'disabled'});}
+}
+await page.emulateMedia({reducedMotion:'reduce'});
+await page.mouse.move(1040,300);await page.waitForTimeout(100);
+assert.equal(await page.locator('.studio-cursor').evaluate(e=>getComputedStyle(e).display),'none');
+assert.equal(await page.locator('.hero-art').evaluate(e=>getComputedStyle(e).getPropertyValue('--pointer-x')),'0px');
+assert.equal(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length),0);
+assert.deepEqual(errors,[]);
+writeFileSync('artifacts/refresh/checks.json',JSON.stringify({checks,errors,cursor:true,heroPointer:true,filters:true,lightboxKeyboard:true,noVideoPrefetch:true,reducedMotion:true},null,2));
+console.log('PASS: cursor, hero pointer, gallery filters, keyboard lightbox, video placeholders, reduced motion and 5 viewport widths.');
+await browser.close();
