@@ -28,3 +28,18 @@ User requested the reference cursor design. Geometry copied from reference asset
 - https://cdn.prod.website-files.com/6a3519f9f14ed845358259f8/6af0d45d6e4859726e1b5be5_cursor-stencil-default.svg
 - https://cdn.prod.website-files.com/6a3519f9f14ed845358259f8/6af0d45d2eb2c1674002a5a2_cursor-stencil-pointer.svg
 Attribution: Sonder Tattoo London. Independent license grant not verified. Local files: public/cursors/default.svg and pointer.svg.
+
+## Featured brand marks
+
+Local files in `public/images/brands`. DYP uses a text placeholder pending identification.
+
+- [Van Heusen](https://imagescdn.vanheusenindia.com/img/app/brands/superapp/Icons/header_brand_logo_VH.png)
+- [Sunfeast Mom’s Magic](https://images.squarespace-cdn.com/content/v1/5553573ce4b0566732c17be4/1462873868714-8M7EX3SE5WA4WITR1ROS/sunfeast.jpg?format=1000w)
+- [Senco](https://sencogoldanddiamonds.com/_next/static/media/SencoLogomain.0a71f6df.png)
+- [BIBA](https://www.biba.in/on/demandware.static/-/Sites/default/images/logo-biba.png)
+- [Red Label Instant Chai](https://www.pngkey.com/png/detail/404-4047815_red-label-brooke-bond-red-label-loose-black.png)
+- [CreamBell](https://www.creambell.com/wp-content/uploads/2023/03/logo-creambell.png)
+- [KFC](https://logos-world.net/wp-content/uploads/2020/04/KFC-Logo.png)
+- [Astrotalk](https://aws.astrotalk.com/images/7b886618-6c57-4c08-b95e-d742487afe3e.png)
+- [Himalaya](https://himalayawellness.in/cdn/shop/files/image_2.png?v=1792939920&width=512)
+- [BharatMatrimony](https://www.datingscout.hk/b6/image/upload/ds/upload/reviews/ENG/bharatmatrimony/bharatmatrimony-logo.png)

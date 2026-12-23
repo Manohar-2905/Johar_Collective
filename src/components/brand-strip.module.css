@@ -1,0 +1,129 @@
+.strip {
+    display: flex;
+    align-items: center;
+    padding-block: 10px;
+    color: var(--sage);
+    background: var(--deep);
+    border-block: 1px solid rgb(240 216 168 / .16);
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px clamp(22px, 3vw, 60px);
+    border-right: 1px solid rgb(240 216 168 / .22);
+}
+
+.heading > svg { width: 58px; color: var(--copper); }
+.heading h2 { color: var(--gold); font: 500 clamp(34px, 2.8vw, 46px)/.94 var(--serif); }
+.heading em { display: block; color: var(--sand); }
+
+.viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    animation: brands-scroll 46s linear infinite;
+}
+
+@keyframes brands-scroll { to { transform: translateX(-50%); } }
+.viewport:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.viewport:focus-visible .track { animation-play-state: paused; }
+
+.track ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.track li {
+    width: clamp(208px, 16vw, 264px);
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    padding-block: 28px 16px;
+    font: 600 14px/1.3 var(--sans);
+}
+
+.mark {
+    width: 160px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    filter: sepia(.28) saturate(.88);
+}
+
+.mark img {
+    width: 100%;
+    height: 72px;
+    object-fit: contain;
+}
+
+.mark[data-brand="cream-bell.png"] {
+    width: 72px;
+    border-radius: 50%;
+    background: #18418b;
+}
+
+/* Mask the flat backgrounds of the two JPEG marks. */
+.mark[data-brand="moms-magic.jpg"] img {
+    width: 72px;
+    clip-path: circle(33%);
+    transform: scale(1.4);
+}
+.mark[data-brand="red-label.jpg"] img {
+    width: 144px;
+    height: 100px;
+    max-width: none;
+    clip-path: path("M71.5 27 C51 11 23 30 37 55 Q51 75 76.5 86 Q95 71 107 51 C122 20 89 5 71.5 27 Z");
+    transform: translateY(-14px);
+}
+.mark[data-brand="biba.png"] img { filter: brightness(1.8) saturate(.8); }
+.mark[data-brand="van-heusen.png"] img { filter: brightness(1.45); }
+.mark[data-brand="himalaya.png"] img { filter: brightness(1.35); }
+.mark[data-brand="astrotalk.png"] img { height: 60px; }
+.mark strong { font: 800 42px/1 var(--sans); color: var(--gold); }
+
+@media (hover: hover) {
+    .viewport:hover .track { animation-play-state: paused; }
+    .track li:hover { color: var(--gold); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .mark, .track li span {
+        transition: transform .35s ease, filter .35s ease, color .25s ease;
+    }
+    .track li:hover .mark {
+        transform: translateY(-6px) scale(1.23);
+        filter: drop-shadow(0 6px 12px rgb(240 216 168 / .22));
+        transition-timing-function: cubic-bezier(.2, 1.55, .35, 1);
+        transition-duration: .5s;
+    }
+    .track li:hover span { transform: translateY(2px) scale(1.08); }
+}
+
+@media (max-width: 760px) {
+    .strip { display: block; padding-block: 16px; }
+    .heading { padding: 0 20px 0; border: 0; gap: 10px; }
+    .heading > svg { width: 34px; }
+    .heading h2 { font-size: 30px; }
+    .heading em { display: inline; }
+    .track li { width: 175px; font-size: 13px; }
+    .mark { width: 132px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track ul[aria-hidden="true"] { display: none; }
+    .viewport { mask-image: none; }
+    .track { animation: none; width: 100%; }
+    .track ul { width: 100%; flex-wrap: wrap; justify-content: center; }
+    .track li { width: min(50%, 184px); padding: 12px 4px; text-align: center; }
+    .mark { width: min(144px, 100%); }
+}

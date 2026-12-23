@@ -1,3 +1,4 @@
+import { BrandStrip } from "@/components/brand-strip";
 import { ContactSection } from "@/components/contact-section";
 import { HeroTrail } from "@/components/hero-trail";
 import { CreatorFan, creatorSlugs, ContactInvitation, SiteFooter } from "@/components/editorial";
@@ -33,6 +34,7 @@ export default function Home(){return <><MotionStudio/><IntroCurtain/><a classNa
   </div>
   <p className="section-caption">What we're built on</p><ol className="values-wheel">
     {values.map(({word:v},i)=><li className="value-word" key={v}><span>{v}</span><span className="sr-only">{i===0?": rooted in Jharkhand":""}</span></li>)}</ol><p className="values-aside">A local perspective.<br/>A collective approach.<br/>A story that belongs.</p></div></section>
+<BrandStrip/>
 <section className="creator-stack" id="creators"><div className="stack-heading wrap"><p className="section-caption">The people behind the stories</p><h2>Meet the <em>collective.</em></h2><p>Three exclusive creators. A wider network of 300+.</p></div>{creators.map((creator,i)=><article id={creatorSlugs[i]} className={`creator-scene creator-scene-${i}`} key={creator.name}><div className="creator-scene-inner"><p className="creator-specialty">Exclusive creator slot <span>/</span> {creator.name}</p><h3 className="creator-display">{["Lifestyle","Discovery","Expression"][i]}</h3><div className="creator-editorial"><div className="creator-scene-copy"><span className="section-caption">A voice of their own</span><p>{["Everyday stories, familiar places, and a perspective rooted in the community.","Discoveries worth sharing. A space for the food, places and people that make a city.","Individual style. Original ideas. Content with a point of view."][i]}</p><span className="sample-note">Sample profile &amp; portrait.<br/>Approved creator details coming soon.</span></div><div className="stack-portrait"><Image src={creator.image} alt={`Sample ${creator.name.toLowerCase()} creator portrait`} fill sizes="(max-width: 760px) 80vw, 36vw"/></div><div className="creator-scene-quote"><p>{creator.category}</p><a className="text-link" data-route-transition href="#contact">Plan a collaboration <ArrowUpRight size={18}/></a></div></div></div></article>)}</section>
 <CreatorFan/>
 <section className="motion-title wrap"><p className="section-caption">Local voices, moving stories</p><h2>The art of<br/><em>connection.</em></h2><JharkhandMotif kind="flower"/></section><ReelShowcase/>
