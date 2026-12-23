@@ -7508,3 +7508,37 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
     .value-art:first-child img { visibility: visible; opacity: .18; }
 }
+
+@media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
+    .creator-scene {
+        position: sticky;
+        top: min(70px, calc(100svh - var(--card-height, 0px)));
+        min-height: calc(100svh - 70px);
+        margin-bottom: 0;
+        border-radius: 18px 18px 0 0;
+    }
+
+    .creator-scene-inner {
+        height: auto;
+        padding-bottom: 100px;
+    }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+    .creator-scene-inner {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100svh - 72px);
+        padding: 20px 16px 100px;
+    }
+
+    .creator-display { margin: 8px 0 12px; }
+    .creator-editorial { flex: 1; gap: 14px; }
+    .creator-scene-copy { font-size: 16px; line-height: 1.45; }
+    .creator-scene-copy > p { margin-bottom: 8px; }
+    .creator-scene-copy .sample-note { font-size: 13px; }
+    .stack-portrait { height: auto; flex: 1 0 200px; }
+    .creator-scene-quote { padding-bottom: 0; }
+    .creator-scene-quote > p { font-size: 26px; }
+    .creator-scene-quote .text-link { margin-top: 4px; }
+}

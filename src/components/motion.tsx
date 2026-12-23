@@ -91,13 +91,24 @@ export function MotionStudio() {
         scrollTrigger: { trigger: ".values-section", start: desktop ? "top 80px" : "top 70px", end: "bottom bottom", scrub: .24 },
       });
       ScrollTrigger.create({trigger: ".values-section", start: "top 35%", onEnter: render});
-      if(desktop){
-        const panels=gsap.utils.toArray<HTMLElement>(".creator-scene");
-        panels.slice(1).forEach((panel,index)=>gsap.to(panels[index].querySelector(".creator-scene-inner"),{scale:.92,yPercent:15,opacity:.45,ease:"none",scrollTrigger:{trigger:panel,start:"top bottom",end:"top 88px",scrub:true}}));
-      }
-      gsap.utils.toArray<HTMLElement>(".creator-scene").forEach(panel=>{
-        gsap.from(panel.querySelector(".creator-display"),{y:50,opacity:0,duration:1.43,ease:"sonder",scrollTrigger:{trigger:panel,start:"top 75%",once:true}});
-        gsap.from(panel.querySelector(".stack-portrait"),{y:50,opacity:0,duration:1.43,ease:"sonder",scrollTrigger:{trigger:panel,start:"top 70%",once:true}});
+      const panels = gsap.utils.toArray<HTMLElement>(".creator-scene");
+      // Let tall cards scroll to their last link before they stick.
+      const cardSizes = desktop ? null : new ResizeObserver(entries => {
+        for (const { target } of entries) {
+          const card = target as HTMLElement;
+          card.style.setProperty("--card-height", card.offsetHeight + "px");
+        }
+      });
+      panels.forEach((panel, index) => {
+        cardSizes?.observe(panel);
+        if (index > 0) {
+          gsap.to(panels[index - 1].querySelector(".creator-scene-inner"), {
+            scale: .92, yPercent: desktop ? 15 : 4, opacity: .45, ease: "none",
+            scrollTrigger: { trigger: panel, start: "top bottom", end: desktop ? "top 88px" : "top 70px", scrub: true },
+          });
+        }
+        gsap.from(panel.querySelector(".creator-display"),{y:desktop ? 50 : 10,opacity:0,duration:1.43,ease:"sonder",scrollTrigger:{trigger:panel,start:"top 75%",once:true}});
+        gsap.from(panel.querySelector(".stack-portrait"),{y:desktop ? 50 : 10,opacity:0,duration:1.43,ease:"sonder",scrollTrigger:{trigger:panel,start:"top 70%",once:true}});
       });
       if(desktop){
         gsap.from(".portrait-card",{y:120,opacity:0,rotation:0,duration:1.43,stagger:.12,ease:"sonder",scrollTrigger:{trigger:".portrait-fan-section",start:"top 70%",once:true}});
@@ -121,6 +132,8 @@ export function MotionStudio() {
       if(header&&footer)gsap.from(".footer-inner",{y:desktop?-100:0,ease:"none",scrollTrigger:{trigger:footer,start:"top bottom",end:"bottom bottom",scrub:true}});
       document.fonts.ready.then(()=>{if(!disposed)ScrollTrigger.refresh();});
       return()=>{
+        cardSizes?.disconnect();
+        panels.forEach(panel => panel.style.removeProperty("--card-height"));
         groups.forEach(group => delete group.dataset.phase);
         values?.removeEventListener("focus", revealValues);
         clearTimeout(safety);intro?.kill();
