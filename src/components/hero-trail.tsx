@@ -6,11 +6,11 @@ import { CustomEase } from "gsap/CustomEase";
 gsap.registerPlugin(CustomEase);
 
 // Independent of the page scroll timeline and the device's primary pointer type.
-export function HeroTrail({ eager = true }: { eager?: boolean } = {}){
+export function HeroTrail(){
  const layer=useRef<HTMLDivElement>(null);
  useEffect(()=>{
-  const root=layer.current,hero=root?.closest<HTMLElement>(".studio-hero, .contact-invitation");
-  if(!root||!hero)return;
+  const root=layer.current,section=root?.parentElement;
+  if(!root||!section)return;
   const cards=Array.from(root.querySelectorAll<HTMLElement>(".trail-pattern"));
   CustomEase.create("trail-bloom","M0,0 C0.625,0.05 0,1 1,1");
   CustomEase.create("trail-exit","M0,0 C0.5,0 0.75,0 1,1");
@@ -31,7 +31,7 @@ export function HeroTrail({ eager = true }: { eager?: boolean } = {}){
   };
   const pointer=(event:PointerEvent)=>{
    if(event.pointerType==="touch")return;
-   const rect=hero.getBoundingClientRect();
+   const rect=section.getBoundingClientRect();
    const x=event.clientX-rect.left,y=event.clientY-rect.top;
    clearTimeout(timer);timer=setTimeout(fade,640);
    if(last&&Math.hypot(x-last.x,y-last.y)<150)return;
@@ -54,9 +54,9 @@ export function HeroTrail({ eager = true }: { eager?: boolean } = {}){
    }
   };
   const leave=()=>{clearTimeout(timer);timer=setTimeout(fade,250);last=null;};
-  hero.addEventListener("pointerenter",pointer,{passive:true});hero.addEventListener("pointermove",pointer,{passive:true});hero.addEventListener("pointerleave",leave);
+  section.addEventListener("pointerenter",pointer,{passive:true});section.addEventListener("pointermove",pointer,{passive:true});section.addEventListener("pointerleave",leave);
   reduce.addEventListener("change",clear);
-  return()=>{clearTimeout(timer);hero.removeEventListener("pointerenter",pointer);hero.removeEventListener("pointermove",pointer);hero.removeEventListener("pointerleave",leave);reduce.removeEventListener("change",clear);clear();cards.forEach(card=>card.removeAttribute("style"));};
+  return()=>{clearTimeout(timer);section.removeEventListener("pointerenter",pointer);section.removeEventListener("pointermove",pointer);section.removeEventListener("pointerleave",leave);reduce.removeEventListener("change",clear);clear();cards.forEach(card=>card.removeAttribute("style"));};
  },[]);
- return <div ref={layer} className="hero-trail reference-art-trail" aria-hidden="true">{[1,2,3,4,5,6].map(n=><div className="trail-pattern" key={n}><Image src={`/images/hover-art/art-${n}.avif`} alt="" width={200} height={278} sizes="200px" priority={eager} draggable={false}/></div>)}</div>;
+ return <div ref={layer} className="hero-trail reference-art-trail" aria-hidden="true">{[1,2,3,4,5,6].map(n=><div className="trail-pattern" key={n}><Image src={`/images/hover-art/art-${n}.avif`} alt="" width={200} height={278} sizes="200px" draggable={false}/></div>)}</div>;
 }

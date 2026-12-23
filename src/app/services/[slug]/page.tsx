@@ -1,7 +1,0 @@
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import { PageShell, serviceSlugs, ContactInvitation } from "@/components/editorial";
-import { services } from "@/lib/content";
-export function generateStaticParams(){return serviceSlugs.map(slug=>({slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const s=services[serviceSlugs.indexOf(slug)];return {title:`${s?.title ?? "Service"} | Johar Collective`};}
-export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const i=serviceSlugs.indexOf(slug);if(i<0)notFound();const s=services[i];return <PageShell><header className="page-masthead"><h1>{s.title}</h1><p>{s.text}</p></header><section className="service-detail wrap"><figure><Image src={i===2?"/images/event-stage.jpg":i===3?"/images/event-crowd.jpg":`/images/creator-${i+1}.jpg`} alt="Illustrative sample photograph" fill sizes="(max-width:640px) 90vw, 50vw" priority/><figcaption>Sample photograph</figcaption></figure><div><h2>Made around<br/><em>your story.</em></h2><ul>{s.tags.split(" / ").map(tag=><li key={tag}>{tag}</li>)}</ul><p>Share your audience, location, dates and goals. We will discuss the creator mix, formats and scope before confirming a campaign.</p><a className="button gold-button" href="/contact">Prepare a campaign brief</a></div></section><ContactInvitation/></PageShell>}
