@@ -1,25 +1,30 @@
 # Johar Collective
-Next.js + TypeScript marketing website.
 
-## Run
+Responsive one-page marketing site for Johar Collective, built with Next.js App Router, TypeScript, Tailwind CSS, and Resend.
+
+## Run locally
+
+```powershell
 npm install
+Copy-Item .env.example .env.local
 npm run dev
-Open http://localhost:3000
+```
 
-## Verify
-npm run typecheck
-npm run build
+Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in `.env.local` to enable inquiry delivery. Keep the API key server-side and use a sender domain verified in Resend for production.
 
-## Content
-Edit src/lib/content.ts for creators and services. Replace the sample portraits with approved creator photographs. Add NEXT_PUBLIC_CONTACT_EMAIL to .env.local to enable email handoff; without it the campaign builder downloads a text brief. Email handoff opens the visitor's mail client and does not guarantee delivery.
-Images are stored in public/images; provenance is documented in ASSETS.md. Fonts are self-hosted via @fontsource-variable/manrope.
-No database, CRM, analytics or email delivery backend is included.
+See `AGENTS.md`, `STYLE.md`, `PLANNING.md`, and `SKILLS.md` for project guidance.
 
-## New media sections
-See MEDIA-GUIDE.md. Configure creatorReels and galleryMoments in src/lib/content.ts. Run node scripts/check-expansion.mjs with the dev server running to verify current interactions.
+## Homepage inspection
 
-## Current reference design
-The current site follows the supplied sonder-audit reference in the Johar palette. Motion uses GSAP/ScrollTrigger/CustomEase and desktop Lenis. Use node scripts/check-expansion.mjs for current route and browser checks. Earlier check-sonder, check-refresh and check-scroll scripts apply to previous layouts. See DESIGN.md, ANIMATION.md and VERIFICATION.md.
+Start the development server on port 3000. Use a local installation of Chrome or set `CHROME_PATH` to the browser executable.
 
-## Pages and third color
-Home, gallery, our story, creators (directory + three profile slots), services (directory + four details), contact. Main navigation links to real routes. Third brand color #B87355 is defined as --copper in globals.css. Hero watermark opacity is .08; foreground pointer motifs alternate gold and copper. Full reference crawl and screenshots are in artifacts/reference-crawl.
+```powershell
+node tools/inspect-home.mjs --local
+node tools/inspect-home.mjs
+```
+
+The first command inspects Johar. The second inspects only the Nirvana Canada homepage and its linked assets when network access is available. Add `--static` to skip the browser pass. Each run stores its own site's data under the ignored `reference-inspection/` folder. Check the command exit code and the errors in `assets.json` before relying on a capture.
+
+The static pass saves HTML, section attributes, linked assets, CSS rules, and JavaScript hook snippets. The browser pass records rendered HTML, computed styles, active animations and screenshots while scrolling at 1440 and 390 pixels wide. The desktop pass also samples hover transitions. Keep downloaded bundles and fonts out of the published site.
+
+Development output lives in `.next-dev` and production output in `.next` so a build can run alongside the dev server.

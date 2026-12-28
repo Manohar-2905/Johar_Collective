@@ -1,27 +1,22 @@
-# Project plan
-1. Establish product facts and reference palette.
-2. Write agent, styling, color, animation and design guidance.
-3. Build a responsive Next.js App Router site with TypeScript.
-4. Add a hero, services, creator roster, campaign ideas, local network, process, FAQs and brief builder.
-5. Store optimized photography locally; eager-load hero images and lazy-load lower images.
-6. Validate production build, mobile/desktop layouts, keyboard navigation and brief download.
-7. Start local preview. Replace sample creator assets and configure a verified contact before public launch.
+# One-page website plan
 
-## Boundaries
-No invented follower counts, partnerships or results. No payment or CRM backend requested. Brief download is functional without contact integration.
+## Audience and goal
+Help brands choose a creator campaign for a product launch, promotion or store opening. Invite them to share a brief. Keep the inquiry form open to creators, event teams and media partners.
 
-## Completed
-Documentation, Next.js implementation, local sample imagery, responsive styling, motion, campaign brief builder and browser/build validation are complete. See VERIFICATION.md for evidence and launch dependencies.
+## Page sections
+1. Keep the Johar wordmark on the left and navigation and Contact on the right. Collapse links on small screens.
+2. Open with “Local voices. Real influence.” Reveal the brand tagline and campaign link as the visitor scrolls.
+3. Show the selected concept reels and photos. Derive the three figures from the media list and allow visitors to pause playback.
+4. Cover influencer marketing, events and advertising, and press relations with expandable service descriptions.
+5. Explain the four steps from receiving a brief to reviewing campaign results.
+6. Explain how brands can choose creators and show campaign ideas for restaurants, fashion and tech.
+7. Route inquiries through Resend with the visitor’s chosen inquiry type.
+8. End with a video backdrop, location, navigation and a contact link.
 
-## Refresh execution
-1. Completed expressive styling and scroll/hover/pointer enhancements first.
-2. Added creator-video slots with lazy native playback support.
-3. Added event-photo filters, keyboard gallery and factual milestone section.
-4. Build and TypeScript passed. Browser checks passed at 360, 390, 768, 1024 and 1440px; gallery, cursor, hero pointer and reduced motion verified.
-5. Real video files, event photography and verified achievement records remain owner-supplied content.
+## Content guardrails
+- Use the exact tagline: “We connect brands with creators across Jharkhand.”
+- Do not fabricate named creators, clients, testimonials, campaign results, or social statistics.
+- Do not publish identifiable supplied or generated creator imagery as verified real people; label illustrative imagery where appropriate.
 
-## Reference rebuild - completed
-Reviewed the supplied Sonder audit and website; rebuilt editorial hierarchy and forest/champagne styling; added GSAP/Lenis custom-ease motion; preserved reel slots, event gallery, milestones and campaign brief. Build and responsive functional checks passed. Original pre-rebuild implementation preserved under artifacts/pre-sonder.
-
-## Reference expansion, 2026-12-22
-Crawl reference pages and record evidence; author full styling/motion specs; restore subtle hero motifs and add copper; align homepage section order; add portrait fan and multi-page creator/service/gallery/story/contact templates; verify build, route navigation, hover patterns, keyboard dialogs, mobile overflow and motion fallback.
+## Delivery checklist
+- Mobile and desktop layouts, clear navigation, accessible form, brand palette, supplied logo, no exposed email API secrets.
